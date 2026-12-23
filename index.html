@@ -272,7 +272,7 @@ body.oncl #sv,body.oncl #fsn,body.oncl #exp,body.ro label.imp{display:none!impor
  <button class="opt" id="exp" data-t="exp"></button>
  <label class="opt imp"><span data-t="impf"></span><input type="file" id="impf" accept=".html,.htm,text/html"></label>
  <button class="opt" id="dmo" data-t="dm"></button>
- <p class="rnote" id="ver" style="text-align:center;direction:ltr">v 2026-12-23 · 09:40</p>
+ <p class="rnote" id="ver" style="text-align:center;direction:ltr">v 2026-12-23 · 10:00</p>
  <div id="admbox" hidden><button class="opt" id="usrb" data-t="usr" hidden></button>
  <button class="opt" id="logb" data-t="lg" hidden></button>
  <button class="opt" id="pwb" data-t="pwch" hidden></button>
@@ -754,6 +754,7 @@ function repHTML(){
 // Rudaw font for the PDF: used when a rudaw.ttf file sits next to the app (uploaded to the same GitHub folder)
 let RUDAW=false;
 async function loadRudaw(){if(RUDAW)return;for(const fn of ["rudaw.ttf","Rudaw.ttf","rudaw.otf"]){try{const ff=new FontFace("Rudaw","url("+fn+")");await ff.load();document.fonts.add(ff);RUDAW=true;return}catch(e){}}}
+const IH={"2026-11":["پسوولێن ماینە هلاویستی","الوصولات المعلقة"]};
 function repSpec(){const PK={d:"rows",i:"ifad",s:"sz"};
  const now=new Date(),no="R-"+ymd(now).replace(/-/g,"")+"-"+String(now.getHours()).padStart(2,"0")+String(now.getMinutes()).padStart(2,"0");
  const sp={no,now,secs:[],sum:null,note:rk!=="y"};
@@ -765,12 +766,12 @@ function repSpec(){const PK={d:"rows",i:"ifad",s:"sz"};
   else sp.empty=t("snone")}
  else if(rk==="m"){const m=M();sp.title=t("rtm");sp.per=label();
   KIND.forEach(([Lk,lab])=>{const a=m[Lk]||[];if(!a.length||(rs!=="a"&&PK[rs]!==Lk))return;
-   sp.secs.push({h:t(lab==="cdep"?"cdepm":lab==="cif"?"hi":lab==="csz"?"vs":lab),head:[t("cno"),t("cname"),t("camt"),t("cst"),t("cat")],w:[.07,.47,.17,.09,.2],num:[0,0,1,0,1],
+   sp.secs.push({h:lab==="cif"&&IH[S.cur]?IH[S.cur][S.lang==="ar"?1:0]:t(lab==="cdep"?"cdepm":lab==="cif"?"hi":lab==="csz"?"vs":lab),head:[t("cno"),t("cname"),t("camt"),t("cst"),t("cat")],w:[.07,.47,.17,.09,.2],num:[0,0,1,0,1],
     rows:a.map((r,i)=>[String(i+1),L(r)+(r.parts?" ("+r.parts.map(x=>L(x)+": "+f(x.amt)).join(" + ")+")":""),f(r.amt),r.sent?"✓":"—",r.at?dd(r.at)+" "+tt2(r.at):""]),
     tot:[t("ctotal"),t("callsum"),f(sum(a)),"",""]})});
   const ds=sum(m.rows),zb=m.szb||0,ib=m.total-ds-zb,sent=sum(m.rows.concat(m.ifad,m.sz).filter(r=>r.sent));
   if(rs==="a")sp.sum=[[t("hsum"),ib],[t("cdepm"),ds],[t("sz2"),zb],[t("ctot"),m.total],[t("sent2"),sent],[t("rem2"),m.total-sent]];
-  else{const a=m[PK[rs]]||[],s1=sum(a.filter(r=>r.sent));sp.title+=" — "+t(rs==="d"?"cdepm":rs==="i"?"hsum":"sz2");
+  else{const a=m[PK[rs]]||[],s1=sum(a.filter(r=>r.sent));if(rs!=="i")sp.title+=" — "+t(rs==="d"?"cdepm":"sz2");
    if(!a.length)sp.empty=t("snone");
    sp.sum=rs==="d"?[[t("cdepm"),ds],[t("sent2"),s1],[t("rem2"),ds-s1]]:[[t(rs==="i"?"hsum":"sz2"),rs==="i"?ib:zb],[t("sent2"),s1],[t("rem2"),(rs==="i"?ib:zb)-s1]]}}
  else{const y=ym()[0];sp.title=t("rty");sp.per=String(y);const tot=[0,0,0,0,0,0],rows=[];
